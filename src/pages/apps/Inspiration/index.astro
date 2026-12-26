@@ -1,0 +1,25 @@
+---
+import QuoteCard from '../../../components/QuoteCard.astro';
+import ActionButton from '../../../components/ActionButton.astro';
+import ToolLayout from '../../../layouts/ToolLayout.astro';
+import { questions } from '../../../tools/inspiration/questions';
+import '../../../tools/inspiration/style.css';
+---
+<ToolLayout title="666个写作灵感" heading="灵感抽取">
+  <p slot="description">从 {questions.length} 个创意写作题目中随机获取一个</p>
+
+  <QuoteCard textId="question-display" placeholder="点击下方按钮开始抽取..." />
+
+  <Fragment slot="actions">
+      <ActionButton id="draw-btn" primary><span aria-hidden="true">✨</span> 抽取新灵感</ActionButton>
+      <ActionButton id="copy-btn" hidden><span aria-hidden="true">📋</span> 复制题目</ActionButton>
+  </Fragment>
+  <span id="copy-status" class="sr-only" role="status"></span>
+
+  <footer slot="footer">
+      <p>共收录 <span id="total-count">{questions.length}</span> 个写作练习</p>
+  </footer>
+</ToolLayout>
+<script>
+  import '../../../tools/inspiration/inspiration';
+</script>

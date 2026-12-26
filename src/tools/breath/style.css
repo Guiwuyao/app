@@ -1,0 +1,48 @@
+.breath-container {
+    position: relative;
+    width: min(20rem, 92%, 43svh);
+    min-width: min(12rem, 90%);
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-block: clamp(.25rem, 1.5svh, 1.25rem);
+}
+
+.circle-outer {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(99,102,241,0.6) 0%, rgba(168,85,247,0.2) 70%, transparent 100%);
+    transform: scale(0.4);
+    filter: blur(8px);
+}
+
+.circle-inner {
+    flex-direction: column;
+    line-height: 1.4;
+    position: absolute;
+    width: min(8.75rem, 68%);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(1.4rem, 5vw, 1.8rem);
+    font-weight: bold;
+    color: #fff;
+    z-index: 2;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+}
+
+#phase-time:not(:empty) {
+    margin-top: 4px;
+    font-size: 1.05rem;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+}

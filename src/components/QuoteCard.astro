@@ -1,0 +1,51 @@
+---
+interface Props {
+  textId: string;
+  placeholder: string;
+}
+const { textId, placeholder } = Astro.props;
+---
+<div class="glass-card quote-card">
+  <div class="quote-body" role="status" aria-atomic="true">
+    <p id={textId}>{placeholder}</p>
+  </div>
+  <slot />
+</div>
+
+<style>
+  .glass-card.quote-card {
+    width: 100%;
+    min-height: clamp(10rem, 26svh, 14rem);
+    padding: clamp(1.25rem, min(5vw, 5svh), 3rem);
+    justify-content: center;
+  }
+
+  .quote-body {
+    position: relative;
+    padding: 1.25rem 0;
+    font-size: clamp(1.2rem, 1rem + 1.2vw, 1.8rem);
+    line-height: 1.7;
+    color: #fff;
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+  }
+
+  .quote-body::before, .quote-body::after {
+    position: absolute;
+    font: 4rem/1 Georgia, serif;
+    color: rgb(196 200 255 / 22%);
+    pointer-events: none;
+  }
+
+  .quote-body::before {
+    content: '“' / '';
+    left: -.1em;
+    top: -.16em;
+  }
+
+  .quote-body::after {
+    content: '”' / '';
+    right: -.1em;
+    bottom: -.65em;
+  }
+</style>

@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { tools } from '../data/tools';
+---
+<BaseLayout title="Toolbox | 沉浸式工具集">
+  <header class="hero">
+    <h1 class="title">Toolbox.</h1>
+    <p class="subtitle">化繁为简，静心创造。你的专属工具聚合地。</p>
+  </header>
+  <div id="tools-grid" class="grid-container">
+    {tools.map(tool => (
+      <a class="glass-card" href={import.meta.env.BASE_URL + tool.path}>
+        <div class="card-icon" aria-hidden="true">{tool.icon}</div>
+        <h2 class="card-title">{tool.title}</h2>
+        <p class="card-desc">{tool.description}</p>
+      </a>
+    ))}
+  </div>
+</BaseLayout>

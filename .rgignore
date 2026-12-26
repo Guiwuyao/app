@@ -1,0 +1,10 @@
+# 日常搜索聚焦正式源码和文档，追溯时显式指定目录。
+/backup/
+/temp/
+/trash/
+/memory/
+/node_modules/
+/.astro/
+/dist/
+/playwright-report/
+/test-results/

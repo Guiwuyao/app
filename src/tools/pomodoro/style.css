@@ -1,0 +1,52 @@
+.tool-content .timer-container {
+    width: 100%;
+    max-width: 400px;
+    padding: clamp(1.5rem, 5svh, 3rem) clamp(.75rem, 4vw, 2rem);
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.mode-switch {
+    display: flex;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 50px;
+    padding: 5px;
+    margin-bottom: clamp(.5rem, 2.5svh, 1.875rem);
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.mode-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    padding: .5rem clamp(.875rem, 5vw, 1.5rem);
+    min-height: 44px;
+    border-radius: 50px;
+    font-family: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.mode-btn.active {
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: .25em;
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.time-display {
+    font-size: min(6rem, 21vw);
+    font-size: min(6rem, 30cqi);
+    font-weight: 700;
+    font-family: 'Courier New', Courier, monospace;
+    letter-spacing: 2px;
+    color: #fff;
+    line-height: 1;
+    text-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}

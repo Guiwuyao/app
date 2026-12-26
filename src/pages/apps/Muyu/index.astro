@@ -1,0 +1,20 @@
+---
+import ToolLayout from '../../../layouts/ToolLayout.astro';
+import avatar from '../../../tools/muyu/avatar_cqy.jpg?url';
+import clickSound from '../../../tools/muyu/click.mp3?url';
+import '../../../tools/muyu/style.css';
+---
+<ToolLayout title="电子木鱼" heading="解压敲击">
+  <p slot="description">点击头像，释放压力，获取随机赞美与彩带反馈</p>
+
+  <div class="avatar-container">
+      <button class="tap" id="avatar" aria-label="敲击木鱼">
+          <img class="avatar" src={avatar} alt="" />
+      </button>
+      <audio id="sound" src={clickSound} preload="auto"></audio>
+  </div>
+  <span class="sr-only" role="status" id="praise-status"></span>
+</ToolLayout>
+<script>
+  import '../../../tools/muyu/muyu';
+</script>

@@ -1,0 +1,36 @@
+# 本地工作目录
+/backup/
+/temp/
+/trash/
+/memory/
+/.agents/local/
+/.codex/
+/.claude/
+
+# 本地配置
+.env
+.env.*
+!.env.example
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# 临时文件与日志
+*.log
+*.tmp
+*.bak
+*.swp
+*~
+
+# 开发缓存和测试输出
+node_modules/
+/.astro/
+/dist/
+.cache/
+__pycache__/
+*.pyc
+/playwright-report/
+/test-results/
+/.playwright-mcp/

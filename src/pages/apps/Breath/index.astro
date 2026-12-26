@@ -1,0 +1,23 @@
+---
+import ActionButton from '../../../components/ActionButton.astro';
+import ToolLayout from '../../../layouts/ToolLayout.astro';
+import '../../../tools/breath/style.css';
+---
+<ToolLayout title="禅定呼吸">
+  <p slot="description">跟随光晕律动，找回内心的平静 (4-7-8 呼吸法)</p>
+
+  <div class="breath-container">
+      <div class="circle-outer" id="outer-circle"></div>
+      <div class="circle-inner">
+          <span id="text-display" role="status">准备</span>
+          <span id="phase-time" role="timer" aria-label="当前阶段剩余时间"></span>
+      </div>
+  </div>
+
+  <Fragment slot="actions">
+      <ActionButton id="start-btn" primary>开始</ActionButton>
+  </Fragment>
+</ToolLayout>
+<script>
+  import '../../../tools/breath/breath';
+</script>

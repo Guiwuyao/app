@@ -1,0 +1,45 @@
+---
+import '../styles/global.css';
+import '../styles/transitions.css';
+
+interface Props {
+  title: string;
+}
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{Astro.props.title}</title>
+    <!-- 减少动效时不创建跨页快照，避免旋转视口时中断过渡。 -->
+    <style is:inline media="(prefers-reduced-motion: no-preference)">
+      @view-transition { navigation: auto; }
+    </style>
+    <link id="wenkai" rel="stylesheet" media="print" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-lite-webfont@1.1.0/style.css" />
+    <script is:inline>
+      // 导航时旋转屏幕可能使快照失效。让浏览器直接显示已进入的页面。
+      window.addEventListener('pagereveal', event => {
+        event.viewTransition?.ready.catch(error => {
+          if (error.name !== 'InvalidStateError' && error.name !== 'AbortError') throw error;
+        });
+      });
+
+      // 系统字体先显示，外部样式就绪后再启用文楷。
+      const fontLink = document.getElementById('wenkai');
+      if (fontLink.sheet) fontLink.media = 'all';
+      else fontLink.addEventListener('load', () => { fontLink.media = 'all'; }, { once: true });
+    </script>
+  </head>
+  <body>
+    <canvas id="particle-canvas" aria-hidden="true"></canvas>
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+    <main class="container">
+      <slot />
+    </main>
+    <script>
+      import '../scripts/effects';
+    </script>
+  </body>
+</html>

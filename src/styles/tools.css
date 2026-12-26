@@ -1,0 +1,121 @@
+.tool-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-inline: auto;
+    gap: clamp(1.25rem, 4svh, 2.5rem);
+    max-width: 48rem;
+}
+
+.tool-content > * {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.app-header h1 {
+    font-size: clamp(1.85rem, 1.4rem + 2vw, 2.5rem);
+    line-height: 1.35;
+    letter-spacing: .04em;
+    color: #fff;
+    text-wrap: balance;
+}
+
+.app-header p {
+    margin-top: .6rem;
+    font-size: clamp(1rem, .95rem + .35vw, 1.1rem);
+    line-height: 1.6;
+    color: var(--text-secondary);
+    text-wrap: balance;
+}
+
+.actions {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    gap: clamp(.625rem, 3vw, 1rem);
+}
+
+.glass-btn {
+    min-height: 48px;
+    min-width: min(7.5rem, 100%);
+    max-width: 100%;
+    padding: .7rem clamp(1rem, 4vw, 2rem);
+    border-radius: 99rem;
+    border: 1px solid rgb(255 255 255 / 24%);
+    background: rgb(255 255 255 / 10%);
+    box-shadow: 0 4px 15px rgb(0 0 0 / 20%);
+    color: #fff;
+    font: 600 clamp(1rem, .95rem + .35vw, 1.1rem)/1.45 var(--font-family);
+    transition: background-color .2s, border-color .2s, transform .2s;
+}
+
+.primary-btn, .mode-btn[aria-pressed="true"] {
+    background-color: var(--accent-color);
+    border-color: #888afc;
+}
+
+.glass-btn:disabled {
+    cursor: default;
+    color: #afb2c3;
+    background: rgb(255 255 255 / 5%);
+    border-color: rgb(255 255 255 / 12%);
+    box-shadow: none;
+}
+
+@media (hover: hover) {
+    .glass-btn:enabled:hover {
+        background-color: rgb(255 255 255 / 18%);
+        border-color: rgb(255 255 255 / 40%);
+        transform: translateY(-2px);
+    }
+
+    .primary-btn:enabled:hover {
+        background-color: #5556c7;
+        border-color: #aaacff;
+    }
+}
+
+.glass-btn:enabled:active {
+    transform: translateY(1px);
+}
+
+@media (max-width: 24rem) {
+    .glass-btn { padding-inline: .75rem; }
+}
+
+.fade-in {
+    animation: reveal-text .35s ease-out;
+}
+
+@keyframes reveal-text {
+    from { opacity: 0; transform: translateY(6px); }
+}
+
+@media (max-height: 620px) {
+    .tool-content { gap: 1rem; }
+    .app-header h1 { font-size: 1.8rem; }
+    .app-header p { margin-top: .35rem; }
+}
+
+/* 横屏手机将标题和操作放在左侧，为计时、圆环和正文保留高度。 */
+@media (min-width: 42rem) and (max-height: 30rem) {
+    .tool-content {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: 1fr auto 1fr;
+        justify-items: center;
+        column-gap: 1.5rem;
+        min-height: calc(100svh - 6rem);
+    }
+
+    .app-header { align-self: end; }
+    .tool-content > :is(.glass-card, .breath-container, .avatar-container) {
+        grid-area: 1 / 2 / 4 / 3;
+    }
+    .tool-content footer { align-self: start; }
+    .tool-content:not(:has(.actions)) .app-header { grid-row: 2; }
+    .glass-btn { padding-inline: .8rem; }
+}

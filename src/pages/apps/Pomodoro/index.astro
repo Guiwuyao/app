@@ -1,0 +1,24 @@
+---
+import ActionButton from '../../../components/ActionButton.astro';
+import ToolLayout from '../../../layouts/ToolLayout.astro';
+import '../../../tools/pomodoro/style.css';
+---
+<ToolLayout title="极简番茄钟">
+  <p slot="description" id="timer-message" role="status">舍弃一切干扰，专注于当下的任务</p>
+
+  <div class="timer-container glass-card">
+      <div class="mode-switch" role="group" aria-label="计时模式">
+          <button id="mode-work" class="mode-btn active" aria-pressed="true">专注</button>
+          <button id="mode-break" class="mode-btn" aria-pressed="false">休息</button>
+      </div>
+      <div class="time-display" id="time-display" role="timer" aria-label="剩余时间">25:00</div>
+  </div>
+
+  <Fragment slot="actions">
+      <ActionButton id="toggle-btn" primary>开始</ActionButton>
+      <ActionButton id="reset-btn">重置</ActionButton>
+  </Fragment>
+</ToolLayout>
+<script>
+  import '../../../tools/pomodoro/timer';
+</script>

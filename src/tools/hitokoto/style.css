@@ -1,0 +1,33 @@
+#hitokoto-text {
+    text-align: start;
+    text-wrap: pretty;
+}
+
+.author-section {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: .25rem;
+    color: var(--text-secondary);
+    text-align: end;
+    overflow-wrap: anywhere;
+}
+
+.author-section:has(#hitokoto-author:empty) {
+    display: none;
+}
+
+#hitokoto-link {
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    color: inherit;
+}
+
+#hitokoto-link:hover {
+    color: #fff;
+    background-color: var(--glass-border);
+}

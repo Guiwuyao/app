@@ -1,0 +1,28 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import '../styles/tools.css';
+
+interface Props {
+  title: string;
+  heading?: string;
+}
+---
+<BaseLayout title={`${Astro.props.title} | Toolbox`}>
+  <nav class="top-nav" aria-label="工具导航">
+    <a href={import.meta.env.BASE_URL} class="btn-back">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 12H5m7 7-7-7 7-7" />
+      </svg>
+      返回首页
+    </a>
+  </nav>
+  <div class="tool-content">
+    <header class="app-header">
+      <h1>{Astro.props.heading ?? Astro.props.title}</h1>
+      <slot name="description" />
+    </header>
+    <slot />
+    {Astro.slots.has('actions') && <div class="actions"><slot name="actions" /></div>}
+    <slot name="footer" />
+  </div>
+</BaseLayout>

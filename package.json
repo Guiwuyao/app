@@ -1,0 +1,30 @@
+{
+  "name": "toolbox",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "npm run check && tsc --noEmit && npm run test:unit && npm run test:build && playwright test",
+    "test:unit": "node --test tests/unit/*.test.mjs",
+    "test:build": "node tests/build.mjs",
+    "test:pages": "node tests/artifact.mjs",
+    "test:compat": "node tests/build.mjs --app-only && playwright test --config playwright.compat.config.mjs",
+    "test:soak": "node tests/soak.mjs",
+    "test:browser": "node tests/build.mjs --app-only && playwright test"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@playwright/test": "1.62.1",
+    "@types/canvas-confetti": "1.9.0",
+    "astro": "7.5.3",
+    "axe-core": "4.14.1",
+    "canvas-confetti": "1.9.4",
+    "typescript": "^5.9.3"
+  }
+}

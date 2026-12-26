@@ -1,0 +1,8 @@
+#question-display {
+    font-weight: 600;
+}
+
+.tool-content footer {
+    font-size: .95rem;
+    color: var(--text-secondary);
+}

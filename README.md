@@ -1,93 +1,103 @@
 # Toolbox | 沉浸式工具集
 
-> 化繁为简，静心创造。一个基于纯原生技术栈（Vanilla Web）构建的模块化个人工具箱。
+> 化繁为简，静心创造。
 
-## 🌟 项目概况
+五个独立的浏览器工具，共用深色背景、毛玻璃卡片和霞鹜文楷字体。首页和全部工具均由 Astro 静态生成，交互使用 TypeScript。浏览器支持同源跨文档过渡时，页面内容会短暂淡入、滑动并变清晰。启用减少动效偏好后关闭过渡动画。
 
-Toolbox 是一个旨在提供“沉浸式体验”的小工具聚合网站。本项目没有引入任何前端构建工具（如 Webpack、Vite、React 或 Vue），完全使用最纯粹的 **HTML5 + CSS3 + Vanilla JavaScript** 打造。
+## 运行新版
 
-### ✨ 核心特性
-- **极致纯粹**：零依赖，免安装（No `npm install`），双击 `index.html` 即可运行。
-- **高内聚低耦合**：每一个子应用都在 `apps/` 目录下拥有独立的文件夹，工具之间互不干扰。
-- **数据驱动首页**：首页卡片完全由 JS 动态生成，新增工具只需修改一份 JSON 配置。
-- **现代 UI/UX**：
-  - 全局深色沉浸主题 (Dark Mode)。
-  - 优雅的毛玻璃卡片拟物化设计 (Glassmorphism)。
-  - 引入「霞鹜文楷 Lite」提供极佳的文字阅读体验。
-  - 内置基于 Canvas 的星空连线粒子背景与鼠标涟漪点击特效。
+在仓库根目录使用 Node.js 22.23.4 或更高版本和 npm（本次使用 Node 24.22.3）。首次安装或锁文件更新后运行 `npm ci`。
 
----
-
-## 🛠️ 当前已集成的工具
-
-1. **666个写作灵感** (`apps/Inspiration`)：当你面对空白文档不知所措时，随机抽取话题激发创作欲。
-2. **禅定呼吸** (`apps/Breath`)：基于 4-7-8 呼吸法的视觉引导工具，跟随光晕律动找回平静。
-3. **极简番茄钟** (`apps/Pomodoro`)：纯粹的 25 分钟/5 分钟专注计时器，使用 Web Audio API 生成提示音。
-4. **解压敲击 (电子木鱼)** (`apps/Muyu`)：点击头像释放压力，伴随弹性动画、震动反馈、满屏彩带与随机赞美。
-5. **一言 (Hitokoto)** (`apps/Hitokoto`)：通过一言官方 API 随机获取直击心灵的句子，附带作者、出处与外链解析。
-
----
-
-## 📂 目录结构
-
-```text
-app/
-├── index.html                   # 网站首页 (数据驱动渲染容器)
-├── README.md                    # 本说明文档
-├── assets/                      # 全局公共资源
-│   ├── css/
-│   │   └── global.css           # 全局样式（色彩、排版、毛玻璃、特效样式）
-│   └── js/
-│       ├── data.js              # 核心配置文件：首页工具列表数据
-│       ├── main.js              # 首页卡片动态渲染逻辑
-│       └── effects.js           # 粒子背景与鼠标点击特效引擎
-└── apps/                        # 独立工具应用目录
-    ├── _template/               # 💡 标准工具模板（开发新应用请复制此文件夹）
-    ├── Inspiration/             # 写作灵感应用
-    ├── Breath/                  # 禅定呼吸应用
-    └── Pomodoro/                # 番茄钟应用
+```sh
+npm ci
+npm run dev
 ```
 
----
+打开 [本地开发首页](http://localhost:4321/app/)，端口以终端输出为准。用 Ctrl+C 停止服务。验证生产版时依次运行以下命令。
 
-## 🚀 如何新增一个应用？
-
-本项目的架构设计让新增应用变得极其简单，只需 **三步**：
-
-### 第一步：复制模板文件夹
-进入 `apps/` 目录，将 `_template/` 文件夹复制一份，并重命名为你的新工具名称（例如 `MyNewTool`）。
-
-### 第二步：开发你的工具
-进入新创建的 `apps/MyNewTool/` 目录：
-1. **修改 `index.html`**：更改 `<title>` 和应用内部的文本，编写你的功能 HTML 结构。（模板已经为你配置好了全局样式、特效引入以及统一的“返回首页”导航）。
-2. **修改 `style.css`**：编写该工具专属的 CSS 样式。**注意：工具内部的样式请包裹在 `.tool-content` 内，避免污染全局。**
-3. **修改 `script.js`**：编写你的交互逻辑代码。
-
-### 第三步：在首页注册新应用
-打开全局配置文件 `assets/js/data.js`，在 `TOOLS_DATA` 数组中追加一个新对象：
-
-```javascript
-const TOOLS_DATA = [
-    // ...之前的工具
-    {
-        id: "MyNewTool", // 唯一标识符
-        title: "我的新工具", // 卡片显示的标题
-        description: "这是我刚刚开发的新工具的简短描述。", // 卡片显示的描述
-        icon: "🚀", // 卡片图标（可以是 Emoji，也可以是图片 <img> 标签）
-        path: "./apps/MyNewTool/index.html" // 指向你新工具的相对路径
-    }
-];
+```sh
+npm run check
+npm run build
+npm run preview
 ```
-保存文件，刷新主页，你就会看到新的毛玻璃卡片已经自动生成了！🎉
 
----
+[预览首页](http://localhost:4321/app/) 读取 `dist/`。默认部署前缀为 `/app/`，与 GitHub Pages 项目子路径一致。若使用域名根路径，PowerShell 中先执行 `$env:TOOLBOX_BASE = '/'`，在同一终端重新构建和预览。切回默认值用 `Remove-Item Env:TOOLBOX_BASE`。
 
-## 🌐 部署指南 (GitHub Pages)
+## 自动化测试
 
-本项目非常适合托管在 GitHub Pages 上，免费且访问速度快：
-1. 将当前项目推送到你的 GitHub 仓库。
-2. 在仓库页面点击 `Settings` (设置)。
-3. 在左侧菜单找到 `Pages`。
-4. 在 `Build and deployment` 下的 `Source` 选择 `Deploy from a branch`。
-5. 在 `Branch` 选择你的主分支（通常是 `main` 或 `master`），文件夹选择 `/ (root)`，点击 `Save`。
-6. 等待 1-2 分钟，刷新页面即可看到属于你自己的工具箱上线链接！
+在 `npm ci` 后运行 `npm test`。默认使用已安装的 Google Chrome，自动启动本地预览并在测试结束时关闭。没有 Chrome 时，可用以下 PowerShell 命令安装并选择 Playwright Chromium。
+
+```powershell
+npx playwright install chromium
+$env:TOOLBOX_BROWSER = 'chromium'
+npm test
+```
+
+| 命令 | 检查范围 |
+| --- | --- |
+| `npm test` | Astro、TypeScript、单元、双路径构建和浏览器回归 |
+| `npm run test:unit` | 计时边界、工具清单、题库和路径检查器反例 |
+| `npm run test:build` | 重新构建并核对 `/app/` 与 `/` 的页面和资源 |
+| `npm run test:browser` | 重新构建并检查 `/app/`，运行六页浏览器回归 |
+| `npm run test:pages` | 只读复检现有 `dist/` 的目录、文件、引用和 `/app/` 前缀，不构建或上传 |
+| `npm run test:compat` | 重建默认产物，在 Chromium、Firefox、WebKit 运行同一套页面与触控用例 |
+| `npm run test:soak` | 对当前 `dist/` 进行约 5 分钟真实计时、呼吸与木鱼连续交互测试，默认使用 Chrome |
+
+测试命令将 `dist/` 重建为 `/app/` 版本。根路径测试产物另存于 `temp/quality/root/`。测试使用模拟一言接口和剪贴板，失败时查看 `test-results/`。详见 [自动化验收](docs/validation/automation.md)。
+
+发布前专项检查请先运行 `npx playwright install chromium firefox webkit` 准备浏览器，再依次运行兼容性、持续运行和产物复检命令。没有 Chrome 时，持续运行可选用 `TOOLBOX_BROWSER=chromium`。模拟结果与实体手机待验清单见 [发布前验收](docs/validation/release.md)。
+
+## 工具与源码
+
+| 工具 | 用途 | 当前实现 |
+| --- | --- | --- |
+| [666 个写作灵感](src/pages/apps/Inspiration/index.astro) | 抽取、复制本地题目 | [抽题逻辑](src/tools/inspiration/inspiration.ts) |
+| [禅定呼吸](src/pages/apps/Breath/index.astro) | 4-7-8 呼吸引导 | [节奏控制](src/tools/breath/breath.ts) |
+| [极简番茄钟](src/pages/apps/Pomodoro/index.astro) | 专注 25 分钟、休息 5 分钟 | [TypeScript 计时逻辑](src/tools/pomodoro/timer.ts) |
+| [解压敲击](src/pages/apps/Muyu/index.astro) | 敲击、音效、彩带 | [交互反馈](src/tools/muyu/muyu.ts) |
+| [一言](src/pages/apps/Hitokoto/index.astro) | 获取短句和出处 | [请求与复制](src/tools/hitokoto/hitokoto.ts) |
+
+原有 `apps/<目录名>/index.html` 链接保持可用。外部字体和一言接口需要联网。木鱼彩带库随工具构建，音频及剪贴板受浏览器策略影响。
+
+字体较慢时先显示系统字体，加载完成后切换到文楷。一言等待 2.5 秒会提示网络较慢，10 秒超时后可点击刷新重试。
+
+星空在前台每秒约绘制 30 次，切到后台暂停。开启减少动效后星空静止，木鱼保留文字和声音。正常模式下单次敲击保留彩带，连续敲击时减少彩带和文字叠加。详见 [性能验收](docs/validation/performance.md)。
+
+## 计时与后台恢复
+
+- **番茄钟**默认专注 25 分钟、休息 5 分钟。暂停后点“继续”保留进度。切换到另一模式会清零本轮进度，重复点当前模式不打断计时。到时显示完成提示并准备下一模式，等待手动开始。
+- 切换标签或锁屏期间仍按实际经过时间计算。浏览器冻结页面时，提示可能延迟至恢复执行。刷新当前标签会尝试恢复本轮；从首页重新进入会开始新的会话。历史缓存返回时保留暂停进度。音频受限或刷新后可能只有文字提示。
+- **禅定呼吸**按吸气 4 秒、屏息 7 秒、呼气 8 秒循环。切换标签后返回会直接显示当前阶段和剩余秒数。停止、离开或刷新会回到“准备”。开启减少动效后保留文字和倒计时。
+
+## 布局与键盘操作
+
+窄屏首页将图标与标题排在同一行。横屏手机在宽度足够时将工具标题、操作与主要内容左右排列。长句可自然换行，内容较多时可纵向滚动。
+
+用 Tab 和 Shift+Tab 在控件间移动。按 Enter 打开链接，按 Enter 或空格激活按钮。番茄钟会用下划线标出当前模式。抽题、复制和木鱼敲击均有文字反馈。
+
+## 项目结构
+
+| 路径 | 职责 |
+| --- | --- |
+| [src/pages/](src/pages/) | 新版首页及工具路由 |
+| [src/layouts/](src/layouts/) | 页面骨架、背景、返回导航 |
+| [src/components/](src/components/) | 公共操作按钮和引用卡片 |
+| [src/data/tools.ts](src/data/tools.ts) | 新版工具清单，构建时渲染卡片 |
+| [src/tools/](src/tools/) | 工具专属脚本及样式 |
+| [src/scripts/](src/scripts/) | 公共粒子和涟漪特效 |
+| [src/styles/](src/styles/) 和 [src/utils/](src/utils/) | 公共样式、页面过渡、控件与复制辅助函数 |
+| [astro.config.mjs](astro.config.mjs) | 静态构建、部署前缀和开发服务设置 |
+| [tests/](tests/) 和 [Playwright 配置](playwright.config.mjs) | 自动化测试、产物检查和预览环境 |
+| [GitHub Actions](.github/workflows/pages.yml) | 验证、打包与受控发布到 GitHub Pages |
+| [index.html](index.html)、[apps/](apps/)、[assets/](assets/) | 原站保留，新版构建与其独立 |
+| [docs/](docs/) 和 [.agents/rules/](.agents/rules/) | 架构、计划、验证及协作规范 |
+
+## 开发和发布边界
+
+新增工具参照 [番茄钟页面](src/pages/apps/Pomodoro/index.astro) 和 [开发规范](.agents/rules/development.md)，登记工具并执行 [回归检查](.agents/rules/testing.md)。不要编辑 `.astro/` 和 `dist/` 中的生成文件。
+
+直接打开根目录 HTML 看到的是旧站。本次只配置工作流文件，未切换远端发布源。工作流进入远端后，面向 `main` 的拉取请求和手动运行只做验证。自动发布默认关闭。仅在授权启用 `PAGES_DEPLOY_ENABLED` 后，原仓库的 `main` 推送通过全部检查才上传并部署 `dist/`。
+
+本地复核可依次运行 `npm test` 和 `npm run test:pages`。发布前先核对现有 Pages 来源，旧分支发布机制独立于新工作流的开关。启用、验收和回退见 [Pages 发布说明](docs/validation/pages.md)。`memory/`、`backup/`、`temp/`、`trash/` 均为本地目录。
+
+[协作规则](AGENTS.md) · [架构说明](docs/architecture.md) · [优化计划](docs/roadmap.md) · [全站迁移验收](docs/validation/astro-migration.md) · [计时验收](docs/validation/timing.md) · [布局与可访问性验收](docs/validation/responsive.md)
