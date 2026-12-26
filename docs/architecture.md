@@ -4,7 +4,7 @@
 
 ## 从源码到页面
 
-1. [Astro 配置](../astro.config.mjs) 使用静态输出，默认前缀为 `/app/`。设置 `TOOLBOX_BASE=/` 后重新构建可部署到根路径。服务器负责挂载前缀。
+1. [Astro 配置](../astro.config.mjs) 使用静态输出，默认前缀为 `/`。设置 `TOOLBOX_BASE=/app/` 后重新构建可验证子路径兼容。`public/_headers` 会原样复制到 `dist/_headers`，为 Cloudflare Pages 提供 `/_astro/*` 长期缓存及基础安全响应头。
 2. [首页](../src/pages/index.astro) 遍历 [工具清单](../src/data/tools.ts)，直接生成五个卡片链接。`BASE_URL` 加上大小写准确的 `apps/<目录名>/index.html` 组成目标地址。即使禁用脚本，入口仍可访问。
 3. [基础布局](../src/layouts/BaseLayout.astro) 管理文档骨架、外部字体、[主题](../src/styles/global.css)、[背景特效](../src/scripts/effects.ts) 和 [公共过渡](../src/styles/transitions.css)。各工具通过 [工具布局](../src/layouts/ToolLayout.astro) 复用返回导航。
 4. [工具页面](../src/pages/apps/) 各自导入 [专属逻辑和样式](../src/tools/)。生成的 `dist/` 包含首页、五个独立子页和构建器生成的 `_astro/` 资源。根目录旧站、协作规范、备份和工作记录均不作为发布输入。
@@ -60,6 +60,6 @@
 
 ## 发布与回退
 
-保留旧站根入口。新版 [工作流](../.github/workflows/pages.yml) 的 verify 任务只读检出，按锁文件安装，运行完整测试。双路径构建将 `/app/` 写入 `dist/`，根路径样本隔离在 `temp/quality/root/`。浏览器测试后，[产物检查器](../tests/artifact.mjs) 再次读取待发布目录，拒绝意外目录、链接、空文件和异常路径。
+保留旧站根入口。新版 [CI 工作流](../.github/workflows/ci.yml) 的 verify 任务只读检出，按锁文件安装并运行完整测试。双路径构建将 `/` 写入 `dist/`，子路径兼容样本隔离在 `temp/quality/app/`。浏览器测试后，[产物检查器](../tests/artifact.mjs) 再次读取待发布目录，核对页面、哈希资源、`_headers`，并拒绝意外目录、链接、空文件和异常路径。
 
-满足原仓库、主分支推送和显式开关条件时才上传这份产物。deploy 依赖 verify 成功和上传成功，仅使用 github-pages 环境及发布所需的 Pages 与 OIDC 权限，不检出源码或二次构建。发布设置和旧站回退见 [6.8 发布说明](validation/pages.md)。
+Cloudflare Pages 作为唯一正式发布渠道，直接连接 GitHub 仓库的 `main` 分支执行 `npm run build` 并发布 `dist/`（Node 版本由 `.node-version` 锁定为 `24`）。GitHub Actions 与 Cloudflare Pages 独立运行，不互相触发。上线异常时通过 Cloudflare Pages 的 Deployments 回退到此前成功的生产部署。配置与验收见 [发布说明](validation/pages.md)。

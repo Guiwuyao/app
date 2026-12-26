@@ -13,7 +13,7 @@ npm ci
 npm run dev
 ```
 
-打开 [本地开发首页](http://localhost:4321/app/)，端口以终端输出为准。用 Ctrl+C 停止服务。验证生产版时依次运行以下命令。
+打开 [本地开发首页](http://localhost:4321/)，端口以终端输出为准。用 Ctrl+C 停止服务。验证生产版时依次运行以下命令。
 
 ```sh
 npm run check
@@ -21,7 +21,7 @@ npm run build
 npm run preview
 ```
 
-[预览首页](http://localhost:4321/app/) 读取 `dist/`。默认部署前缀为 `/app/`，与 GitHub Pages 项目子路径一致。若使用域名根路径，PowerShell 中先执行 `$env:TOOLBOX_BASE = '/'`，在同一终端重新构建和预览。切回默认值用 `Remove-Item Env:TOOLBOX_BASE`。
+[预览首页](http://localhost:4321/) 读取 `dist/`。默认部署前缀为 `/`，与 Cloudflare Pages 独立域名根路径一致。若需验证 `/app/` 子路径兼容，PowerShell 中先执行 `$env:TOOLBOX_BASE = '/app/'`，在同一终端重新构建和预览。切回默认值用 `Remove-Item Env:TOOLBOX_BASE`。
 
 ## 自动化测试
 
@@ -37,13 +37,13 @@ npm test
 | --- | --- |
 | `npm test` | Astro、TypeScript、单元、双路径构建和浏览器回归 |
 | `npm run test:unit` | 计时边界、工具清单、题库和路径检查器反例 |
-| `npm run test:build` | 重新构建并核对 `/app/` 与 `/` 的页面和资源 |
-| `npm run test:browser` | 重新构建并检查 `/app/`，运行六页浏览器回归 |
-| `npm run test:pages` | 只读复检现有 `dist/` 的目录、文件、引用和 `/app/` 前缀，不构建或上传 |
+| `npm run test:build` | 重新构建并核对 `/` 与 `/app/` 的页面、资源和 `_headers` |
+| `npm run test:browser` | 重新构建并检查 `/`，运行六页浏览器回归 |
+| `npm run test:pages` | 只读复检现有 `dist/` 的目录、文件、引用、`/` 前缀和 `_headers`，不构建或上传 |
 | `npm run test:compat` | 重建默认产物，在 Chromium、Firefox、WebKit 运行同一套页面与触控用例 |
 | `npm run test:soak` | 对当前 `dist/` 进行约 5 分钟真实计时、呼吸与木鱼连续交互测试，默认使用 Chrome |
 
-测试命令将 `dist/` 重建为 `/app/` 版本。根路径测试产物另存于 `temp/quality/root/`。测试使用模拟一言接口和剪贴板，失败时查看 `test-results/`。详见 [自动化验收](docs/validation/automation.md)。
+测试命令将 `dist/` 重建为根路径 `/` 版本。子路径测试产物另存于 `temp/quality/app/`。测试使用模拟一言接口和剪贴板，失败时查看 `test-results/`。详见 [自动化验收](docs/validation/automation.md)。
 
 发布前专项检查请先运行 `npx playwright install chromium firefox webkit` 准备浏览器，再依次运行兼容性、持续运行和产物复检命令。没有 Chrome 时，持续运行可选用 `TOOLBOX_BROWSER=chromium`。模拟结果与实体手机待验清单见 [发布前验收](docs/validation/release.md)。
 
@@ -86,9 +86,10 @@ npm test
 | [src/tools/](src/tools/) | 工具专属脚本及样式 |
 | [src/scripts/](src/scripts/) | 公共粒子和涟漪特效 |
 | [src/styles/](src/styles/) 和 [src/utils/](src/utils/) | 公共样式、页面过渡、控件与复制辅助函数 |
-| [astro.config.mjs](astro.config.mjs) | 静态构建、部署前缀和开发服务设置 |
+| [astro.config.mjs](astro.config.mjs) | 静态构建、默认 `/` 前缀和开发服务设置 |
+| [.node-version](.node-version) 和 [public/_headers](public/_headers) | Cloudflare Pages Node 24 版本锁定与静态资源缓存/安全响应头 |
 | [tests/](tests/) 和 [Playwright 配置](playwright.config.mjs) | 自动化测试、产物检查和预览环境 |
-| [GitHub Actions](.github/workflows/pages.yml) | 验证、打包与受控发布到 GitHub Pages |
+| [GitHub Actions CI](.github/workflows/ci.yml) | 只读自动化验证与根路径产物复检 |
 | [index.html](index.html)、[apps/](apps/)、[assets/](assets/) | 原站保留，新版构建与其独立 |
 | [docs/](docs/) 和 [.agents/rules/](.agents/rules/) | 架构、计划、验证及协作规范 |
 
@@ -96,8 +97,8 @@ npm test
 
 新增工具参照 [番茄钟页面](src/pages/apps/Pomodoro/index.astro) 和 [开发规范](.agents/rules/development.md)，登记工具并执行 [回归检查](.agents/rules/testing.md)。不要编辑 `.astro/` 和 `dist/` 中的生成文件。
 
-直接打开根目录 HTML 看到的是旧站。本次只配置工作流文件，未切换远端发布源。工作流进入远端后，面向 `main` 的拉取请求和手动运行只做验证。自动发布默认关闭。仅在授权启用 `PAGES_DEPLOY_ENABLED` 后，原仓库的 `main` 推送通过全部检查才上传并部署 `dist/`。
+直接打开根目录 HTML 看到的是旧站（保留供回退，不进入 `dist/`）。GitHub Actions 仅负责只读 CI 测试（`npm test` 与 `npm run test:pages`），不执行上传或部署。正式站点由 Cloudflare Pages 连接 GitHub 仓库的 `main` 分支自动构建（`npm run build`，输出目录 `dist`，Node 24），原有 `apps/<目录名>/index.html` 路径在域名根路径下保持可用。
 
-本地复核可依次运行 `npm test` 和 `npm run test:pages`。发布前先核对现有 Pages 来源，旧分支发布机制独立于新工作流的开关。启用、验收和回退见 [Pages 发布说明](docs/validation/pages.md)。`memory/`、`backup/`、`temp/`、`trash/` 均为本地目录。
+本地复核可依次运行 `npm test` 和 `npm run test:pages`。Cloudflare 构建设置、预览验收与回退步骤见 [Cloudflare Pages 发布说明](docs/validation/pages.md)。`memory/`、`backup/`、`temp/`、`trash/` 均为本地目录。
 
 [协作规则](AGENTS.md) · [架构说明](docs/architecture.md) · [优化计划](docs/roadmap.md) · [全站迁移验收](docs/validation/astro-migration.md) · [计时验收](docs/validation/timing.md) · [布局与可访问性验收](docs/validation/responsive.md)

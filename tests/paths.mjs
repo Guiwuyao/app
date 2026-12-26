@@ -5,7 +5,7 @@ export const pages = ['index.html', ...tools.map(tool => tool.path)];
 
 export function checkPaths(files, base) {
     for (const [path, content] of files) {
-        assert.ok(pages.includes(path) || /^_astro\/[^/]+\.[\w-]{8,}\.(css|js|jpg|mp3)$/.test(path),
+        assert.ok(path === '_headers' || pages.includes(path) || /^_astro\/[^/]+\.[\w-]{8,}\.(css|js|jpg|mp3)$/.test(path),
             `意外产物 ${path}`);
         const url = new URL(base + path, 'http://localhost');
         function check(ref) {
@@ -44,5 +44,11 @@ export function checkPaths(files, base) {
             assert.ok(refs.some(ref => ref.startsWith(base + '_astro/') && ref.endsWith('.' + ext)),
                 `${path} 缺少本地 ${ext}`);
         }
+    }
+
+    if (base === '/') {
+        const headers = files.get('_headers');
+        assert.ok(headers && headers.includes('/_astro/*') && headers.includes('immutable'),
+            '缺少 Cloudflare 静态资源缓存规则 _headers');
     }
 }

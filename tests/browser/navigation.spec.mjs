@@ -5,7 +5,7 @@ test('全部入口两轮往返、前进后退', async ({ page, baseURL }) => {
     await page.goto('./');
     for (let round = 0; round < 2; round++) {
         for (const tool of tools) {
-            await page.locator(`a[href="/app/${tool.path}"]`).click();
+            await page.locator(`a[href="/${tool.path}"]`).click();
             await expect(page).toHaveURL(baseURL + tool.path);
             await page.locator('.btn-back').click();
             await expect(page).toHaveURL(baseURL);

@@ -30,7 +30,7 @@ async function checkTools(page, width) {
     await page.route(api, route => route.fulfill({ json: { ...quote, hitokoto: 'LongQuote'.repeat(40) } }));
     await page.goto('./');
     for (const tool of tools) {
-        await page.locator(`a[href="/app/${tool.path}"]`).tap();
+        await page.locator(`a[href="/${tool.path}"]`).tap();
         const [button, output, text] = actions[tool.path.split('/')[1]];
         await expect(page.locator(button)).toBeEnabled();
         await expect(page.locator('#particle-canvas')).toHaveAttribute('width', String(width));

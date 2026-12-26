@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  base: (process.env.TOOLBOX_BASE || '/app/').replace(/\/?$/, '/'),
+  base: (process.env.TOOLBOX_BASE || '/').replace(/\/?$/, '/'),
   output: 'static',
   devToolbar: { enabled: false },
   vite: {

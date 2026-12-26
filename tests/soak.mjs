@@ -4,12 +4,12 @@ import { preview } from 'astro';
 import { chromium } from '@playwright/test';
 import { checkOutput } from './artifact.mjs';
 
-checkOutput('dist', '/app/');
-const server = await preview({ base: '/app/', server: { host: '127.0.0.1', port: 0 }, logLevel: 'error' });
+checkOutput('dist', '/');
+const server = await preview({ base: '/', server: { host: '127.0.0.1', port: 0 }, logLevel: 'error' });
 let browser;
 try {
     browser = await chromium.launch({ channel: process.env.TOOLBOX_BROWSER || 'chrome' });
-    const baseURL = `http://127.0.0.1:${server.port}/app/`;
+    const baseURL = `http://127.0.0.1:${server.port}/`;
     const errors = [];
     async function open(name) {
         const page = await browser.newPage({ baseURL, viewport: { width: 390, height: 844 } });

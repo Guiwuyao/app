@@ -23,11 +23,11 @@ export function checkOutput(out, base) {
             for (const name of readdirSync(path)) visit(relative ? relative + '/' + name : name);
             return;
         }
-        files.set(relative, /\.(html|css|js)$/.test(path) ? readFileSync(path, 'utf8') : null);
+        files.set(relative, /\.(html|css|js)$/.test(path) || relative === '_headers' ? readFileSync(path, 'utf8') : null);
     }
     visit('');
     checkPaths(files, base);
     console.log(`${base} 已核对 ${pages.length} 页和 ${files.size - pages.length} 项资源`);
 }
 
-if (import.meta.main) checkOutput('dist', '/app/');
+if (import.meta.main) checkOutput('dist', '/');

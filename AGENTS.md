@@ -42,7 +42,7 @@
 | --- | --- |
 | `docs/` | 正式文档，长期验证材料按需放入 `docs/validation/` |
 | `tests/` | 正式单元、产物和浏览器回归，运行方法见 [自动化验收](docs/validation/automation.md) |
-| [Pages 工作流](.github/workflows/pages.yml) | 验证与发布分权，开关和回退见 [发布说明](docs/validation/pages.md) |
+| [CI 工作流](.github/workflows/ci.yml) | 仅运行测试与产物复检，Cloudflare Pages 配置与回退见 [发布说明](docs/validation/pages.md) |
 | `.agents/rules/` | 专项规则，可复用检查脚本按需放入 `.agents/tools/` |
 | `temp/YYYY-MM-DD_任务名/` | 临时脚本、截图、结果和日志，任务间隔离 |
 | `backup/YYYY-MM-DD_HHMM_任务名/` | 重大修改前按需保护 Git 无法恢复的本地内容 |
@@ -55,7 +55,7 @@
 - 保留 `package-lock.json`，依赖安装用 `npm ci`。代码变更验证 `npm run check` 和 `npm run build`，再按 [测试规范](.agents/rules/testing.md) 检查实际产物。仅在获准发布后部署 `dist/`。
 - 修改共享逻辑、构建或测试框架时运行 `npm test`，已包含检查与构建。局部修改补相应用例，报告执行范围与未测项。测试不得依赖个人路径、旧站、历史快照或真实剪贴板。
 - 不编辑或提交 `node_modules/`、`.astro/` 或 `dist/`。本地备份、任务目录和记忆不得进入站点构建产物。
-- 工作流变更执行 `npm test` 和 `npm run test:pages`，复核触发条件、权限、归档根目录和动作版本。仅允许上传同一次验证通过的 `dist/`，不得发布仓库根目录。配置文件、远端启用、推送和实际发布分别遵守用户授权。未获发布授权时不切换 Pages 来源、开启发布变量或触发部署。
+- 工作流变更执行 `npm test` 和 `npm run test:pages`，复核触发条件、权限和动作版本。Cloudflare Pages 作为唯一正式发布渠道，仅构建发布 `dist/`，不得发布仓库根目录。配置文件、远端启用、推送和实际发布分别遵守用户授权。
 - 发布前按 [兼容性与稳定性验收](docs/validation/release.md) 复核候选产物。分别记录桌面浏览器、移动模拟、实体设备、真实时长与模拟时间。未覆盖项保留待验状态，不将本地通过写成发布授权。
 
 - 开始时检查 `git status --short --branch`。保护用户修改，不擅自暂存、提交、推送、回退或覆盖文件。

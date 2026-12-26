@@ -11,9 +11,9 @@
 | 命令 | 运行对象 | 预期 |
 | --- | --- | --- |
 | `npm run test:unit` | [计时与数据](../../tests/unit/tools.test.mjs)、[路径反例](../../tests/unit/paths.test.mjs) | 毫秒边界、暂停、时钟回拨、周期定位、原有路由和题库保持正确，非法产物触发断言 |
-| `npm run test:build` | [生产构建](../../tests/build.mjs)、[路径检查](../../tests/paths.mjs) | `/app/` 写入 `dist/`，`/` 写入 `temp/quality/root/`，分别输出页面和资源数 |
-| `npm run test:browser` | [导航和布局](../../tests/browser/navigation.spec.mjs)、[交互](../../tests/browser/tools.spec.mjs) | 重建并检查 `/app/`，本机动态端口预览，逐项报告结果 |
-| `npm run test:pages` | [6.8 产物复检](pages.md) | 只读核对现有 `dist/`，不触发构建、上传或发布 |
+| `npm run test:build` | [生产构建](../../tests/build.mjs)、[路径检查](../../tests/paths.mjs) | `/` 写入 `dist/`，`/app/` 写入 `temp/quality/app/`，分别输出页面、资源数并检查 `_headers` |
+| `npm run test:browser` | [导航和布局](../../tests/browser/navigation.spec.mjs)、[交互](../../tests/browser/tools.spec.mjs) | 重建并检查 `/`，本机动态端口预览，逐项报告结果 |
+| `npm run test:pages` | [6.10 产物复检](pages.md) | 只读核对现有 `dist/`（含根路径 `/` 与 `_headers`），不触发构建、上传或发布 |
 | `npm run test:compat` | [6.9 多浏览器](release.md) | 重建默认产物并在三个浏览器引擎下执行回归 |
 | `npm run test:soak` | [持续运行](release.md#持续运行) | 使用现有产物和真实时钟，观察完整休息周期、呼吸节奏与连击清理 |
 

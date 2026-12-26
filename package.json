@@ -14,9 +14,9 @@
     "test:unit": "node --test tests/unit/*.test.mjs",
     "test:build": "node tests/build.mjs",
     "test:pages": "node tests/artifact.mjs",
-    "test:compat": "node tests/build.mjs --app-only && playwright test --config playwright.compat.config.mjs",
+    "test:compat": "node tests/build.mjs --root-only && playwright test --config playwright.compat.config.mjs",
     "test:soak": "node tests/soak.mjs",
-    "test:browser": "node tests/build.mjs --app-only && playwright test"
+    "test:browser": "node tests/build.mjs --root-only && playwright test"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
