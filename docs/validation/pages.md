@@ -38,7 +38,7 @@ Cloudflare Pages 与 GitHub Actions 独立运行，Cloudflare 不会自动等待
 ## 静态响应头与旧链接兼容
 
 - [public/_headers](../../public/_headers) 构建时复制到 `dist/_headers`，为全部路径设置 `X-Content-Type-Options: nosniff` 与 `Referrer-Policy: strict-origin-when-cross-origin`，为带哈希的 `/_astro/*` 资源设置 `Cache-Control: public, max-age=31536000, immutable`。不拦截外部字体和一言 API。
-- 原站工具入口路径 `apps/<目录名>/index.html` 在根路径部署下保持不变。根目录旧站文件（`index.html`、`apps/`、`assets/`）继续保留在仓库中且不进入 `dist/`。
+- 原站工具入口路径 `apps/<目录名>/index.html` 在根路径部署下保持不变。原根目录旧站文件已移入本地 `trash/cleanup_2026-12-26/` 并从主分支移除，历史源码保留在 Git 标签 `archive/legacy-static`（`2a992ee`）。
 
 ## 本地复核
 

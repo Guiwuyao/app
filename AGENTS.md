@@ -28,7 +28,7 @@
 
 - 新版采用 Astro 静态多页面、严格 TypeScript 和原生 CSS。保留独立页面与浏览器原生导航，优先复用现有能力。引入依赖前评价收益、失效风险与维护成本。
 - 从 [新版注册表](src/data/tools.ts) 定位工具。`src/pages/` 负责页面，`src/layouts/` 负责共享结构，`src/tools/` 负责工具实现。用 `import.meta.env.BASE_URL` 构造站内路径，保持原有 URL 大小写。
-- 6.3 起首页和五个工具全部从 `src/` 构建。根目录 `index.html`、`apps/` 和 `assets/` 保留供旧站使用。新版不引用或复制这些文件，不双写，不提前切换部署。
+- 首页和五个工具全部从 `src/` 构建。原静态旧站已归档至 Git 标签 `archive/legacy-static`（`2a992ee`），不再保留在仓库根目录。
 - [公共过渡](src/styles/transitions.css) 由基础布局加载。使用同源跨文档过渡，保持普通链接可用。全局修改需验证快速往返、前进后退及减少动效偏好。公共交互辅助函数放在 `src/utils/`，专属数据和媒体随工具维护。
 - 保持深色、文楷字体、星空和毛玻璃风格。工具优先使用 [公共布局](src/layouts/ToolLayout.astro)、[操作按钮](src/components/ActionButton.astro) 和 [引用卡片](src/components/QuoteCard.astro)。公共交互变更核对手机横竖屏、键盘焦点、长文本与减少动效。
 - 验证直达、站内进入、退出与重入。新版使用原生文档生命周期，检查页面离开与历史恢复，不依赖 Swup 全局对象。

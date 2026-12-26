@@ -16,4 +16,4 @@
 | 6.9 本地验收完成 | [多浏览器、触控模拟、持续运行与发布前验收](validation/release.md) 通过。实体手机、长时间功耗及线上验收待开展 |
 | 6.10 已完成 | [Cloudflare Pages 部署适配与发布体系调整](validation/pages.md)：默认根路径 `/`、移除 GitHub Pages 发布改为纯 CI 工作流、新增 `.node-version` 与 `public/_headers`、同步测试与文档并合并推送至 `main` |
 
-新工具参照 [番茄钟页面](../src/pages/apps/Pomodoro/index.astro) 和 [开发规范](../.agents/rules/development.md)。旧站模板只作历史参考。
+新工具参照 [番茄钟页面](../src/pages/apps/Pomodoro/index.astro) 和 [开发规范](../.agents/rules/development.md)。

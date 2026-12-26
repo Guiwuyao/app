@@ -90,14 +90,13 @@ npm test
 | [.node-version](.node-version) 和 [public/_headers](public/_headers) | Cloudflare Pages Node 24 版本锁定与静态资源缓存/安全响应头 |
 | [tests/](tests/) 和 [Playwright 配置](playwright.config.mjs) | 自动化测试、产物检查和预览环境 |
 | [GitHub Actions CI](.github/workflows/ci.yml) | 只读自动化验证与根路径产物复检 |
-| [index.html](index.html)、[apps/](apps/)、[assets/](assets/) | 原站保留，新版构建与其独立 |
 | [docs/](docs/) 和 [.agents/rules/](.agents/rules/) | 架构、计划、验证及协作规范 |
 
 ## 开发和发布边界
 
 新增工具参照 [番茄钟页面](src/pages/apps/Pomodoro/index.astro) 和 [开发规范](.agents/rules/development.md)，登记工具并执行 [回归检查](.agents/rules/testing.md)。不要编辑 `.astro/` 和 `dist/` 中的生成文件。
 
-直接打开根目录 HTML 看到的是旧站（保留供回退，不进入 `dist/`）。GitHub Actions 仅负责只读 CI 测试（`npm test` 与 `npm run test:pages`），不执行上传或部署。正式站点由 Cloudflare Pages 连接 GitHub 仓库的 `main` 分支自动构建（`npm run build`，输出目录 `dist`，Node 24），原有 `apps/<目录名>/index.html` 路径在域名根路径下保持可用。
+原静态旧站已归档至 Git 标签 `archive/legacy-static`（`2a992ee`），仓库当前仅保留 Astro 源码。GitHub Actions 仅负责只读 CI 测试（`npm test` 与 `npm run test:pages`），不执行上传或部署。正式站点由 Cloudflare Pages 连接 GitHub 仓库的 `main` 分支自动构建（`npm run build`，输出目录 `dist`，Node 24），原有 `apps/<目录名>/index.html` 路径在域名根路径下保持可用。
 
 本地复核可依次运行 `npm test` 和 `npm run test:pages`。Cloudflare 构建设置、预览验收与回退步骤见 [Cloudflare Pages 发布说明](docs/validation/pages.md)。`memory/`、`backup/`、`temp/`、`trash/` 均为本地目录。
 
