@@ -34,6 +34,33 @@ test('一言失败、空数据、重试、出处与复制', async ({ page }) => 
     expect(await page.evaluate(() => window.copied)).toBe(quote.hitokoto);
 });
 
+test('一言连续刷新避开缓存，重复时只补取一次，同步更新出处与复制内容', async ({ page }) => {
+    const next = { hitokoto: '新的句子', from_who: '新作者', uuid: 'next' };
+    const replies = [quote, quote, next, next, next];
+    const urls = [];
+    await page.clock.setFixedTime(new Date('2026-01-01T00:00:00Z'));
+    await page.route(api, route => {
+        urls.push(route.request().url());
+        return route.fulfill({ json: replies.shift() });
+    });
+    await page.goto('apps/Hitokoto/index.html');
+    const refresh = page.locator('#refresh-btn');
+    const text = page.locator('#hitokoto-text');
+    await expect(text).toHaveText(quote.hitokoto);
+    await refresh.click();
+    await expect(text).toHaveText(next.hitokoto);
+    await expect(page.locator('#hitokoto-author')).toContainText(next.from_who);
+    await expect(page.locator('#hitokoto-link')).toHaveAttribute('href', 'https://hitokoto.cn?uuid=next');
+    await page.locator('#copy-btn').click();
+    expect(await page.evaluate(() => window.copied)).toBe(next.hitokoto);
+    await refresh.click();
+    await expect(page.locator('#hitokoto-author')).toContainText('未获取到新句子');
+    await expect(refresh).toBeEnabled();
+    await expect(text).toHaveText(next.hitokoto);
+    expect(urls).toHaveLength(5);
+    expect(new Set(urls.map(url => new URL(url).searchParams.get('t'))).size).toBe(5);
+});
+
 test('一言慢响应提示、超时和恢复', async ({ page }) => {
     await page.clock.install();
     await page.route(api, () => {}, { times: 1 });

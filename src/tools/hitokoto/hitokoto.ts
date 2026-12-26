@@ -9,9 +9,25 @@ const copy = requiredElement('copy-btn');
 if (!(copy instanceof HTMLButtonElement)) throw new Error('缺少复制按钮');
 const setCopyText = bindCopy(copy);
 let pending: AbortController | undefined;
+let lastQuote = '';
+let lastTimestamp = 0;
 
 function field(value: unknown) {
     return typeof value === 'string' ? value.trim() : '';
+}
+
+async function fetchQuote(signal: AbortSignal) {
+    // 接口和 CDN 会按 URL 缓存 10 秒。同一毫秒内的补取也要使用不同地址。
+    lastTimestamp = Math.max(Date.now(), lastTimestamp + 1);
+    const response = await fetch(`https://api-hitokoto.wely.fun/api?t=${lastTimestamp}`, {
+        signal,
+        cache: 'no-store',
+    });
+    if (!response.ok) throw new Error(String(response.status));
+    const data: Record<string, unknown> = await response.json();
+    const quote = field(data.hitokoto);
+    if (!quote) throw new Error('句子为空');
+    return { data, quote };
 }
 
 async function loadQuote() {
@@ -33,17 +49,19 @@ async function loadQuote() {
     source.removeAttribute('href');
 
     try {
-        const response = await fetch('https://api-hitokoto.wely.fun/api', { signal: request.signal });
-        if (!response.ok) throw new Error(String(response.status));
-        const data: Record<string, unknown> = await response.json();
+        let result = await fetchQuote(request.signal);
         if (pending !== request) return;
-        const quote = field(data.hitokoto);
-        if (!quote) throw new Error('句子为空');
+        // 随机接口仍可能抽到上一句。补取一次，共用本轮的超时和离页取消信号。
+        if (result.quote === lastQuote) result = await fetchQuote(request.signal);
+        if (pending !== request) return;
+        const { data, quote } = result;
+        const repeated = quote === lastQuote;
+        lastQuote = quote;
         const work = field(data.from);
         const uuid = field(data.uuid);
         const attribution = [field(data.from_who), work && `《${work}》`].filter(Boolean).join(' · ');
         text.textContent = quote;
-        author.textContent = `—— ${attribution || '佚名'}`;
+        author.textContent = `—— ${attribution || '佚名'}${repeated ? '（未获取到新句子，请再试一次）' : ''}`;
         if (uuid) {
             source.setAttribute('href', `https://hitokoto.cn?uuid=${encodeURIComponent(uuid)}`);
             source.style.display = 'inline-flex';

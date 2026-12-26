@@ -34,7 +34,7 @@
 | --- | --- |
 | [呼吸](../src/tools/breath/breath.ts) | 以 19 秒周期计算阶段、剩余秒数和圆环动画位置，退出重置 |
 | [写作灵感](../src/tools/inspiration/inspiration.ts) | [题库模块](../src/tools/inspiration/questions.ts) 提供静态计数和浏览器抽取数据，保留 [原题库来源说明](../apps/Inspiration/README.md) |
-| [一言](../src/tools/hitokoto/hitokoto.ts) | 从 `https://api-hitokoto.wely.fun/api` 取句。2.5 秒提示慢响应，10 秒超时后可手动刷新。退出取消请求，历史缓存恢复时补发中断的请求。刷新期间和失败后禁用复制 |
+| [一言](../src/tools/hitokoto/hitokoto.ts) | 从 `https://api-hitokoto.wely.fun/api` 取句。请求使用递增的时间戳参数和 `cache: 'no-store'` 避免复用缓存。与上次成功显示的句子相同时仅补取一次，仍重复则显示提示。整轮共用 2.5 秒慢响应提示和 10 秒超时。退出取消请求，历史缓存恢复时补发中断的请求。刷新期间和失败后禁用复制 |
 | [木鱼](../src/tools/muyu/muyu.ts) | 头像与声音通过 URL 导入，彩带通过 npm 模块打包。鼠标、触屏、键盘共用按钮。退出暂停声音并移除反馈 |
 | [番茄钟](../src/tools/pomodoro/timer.ts) | 记录运行截止时间或暂停余量，到期切换到下一模式的待开始状态 |
 

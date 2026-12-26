@@ -1,7 +1,7 @@
 import { test as base, expect } from '@playwright/test';
 
 export { expect };
-export const api = 'https://api-hitokoto.wely.fun/api';
+export const api = /^https:\/\/api-hitokoto\.wely\.fun\/api(?:\?t=\d+)?$/;
 export const quote = { hitokoto: '山静似太古，日长如小年。', from_who: '唐庚', from: '醉眠', uuid: 'a&b' };
 
 export const test = base.extend({
@@ -17,7 +17,7 @@ export const test = base.extend({
         await page.route('**/*', route => {
             const url = route.request().url();
             if (url.startsWith(baseURL)) return route.continue();
-            if (url === api) return route.fulfill({ json: quote });
+            if (api.test(url)) return route.fulfill({ json: quote });
             if (!url.startsWith('https://cdn.jsdelivr.net/')) errors.push(url);
             return route.abort();
         });
